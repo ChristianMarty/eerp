@@ -29,38 +29,46 @@ if($api->isPost(Permission::ProductionPart_Edit))
         $productionPartNumbers[] = $productionPartNumber;
     }
 
-    $productionPartNumbersListString = implode(",", $productionPartNumbers);
-    $productionPartIdQuery = <<<QUERY
-    SELECT 
-       productionPart.Id as Id
-    FROM productionPart
-    LEFT JOIN numbering ON numbering.Id = productionPart.NumberingPrefixId   
-    WHERE CONCAT(numbering.Prefix,'-',productionPart.Number) IN ($productionPartNumbersListString)
-    QUERY;
+    if(!empty($productionPartNumbers)) {
+        $productionPartNumbersListString = implode(",", $productionPartNumbers);
+        $productionPartIdQuery = <<<QUERY
+            SELECT 
+               productionPart.Id as Id
+            FROM productionPart
+            LEFT JOIN numbering ON numbering.Id = productionPart.NumberingPrefixId   
+            WHERE CONCAT(numbering.Prefix,'-',productionPart.Number) IN ($productionPartNumbersListString)
+        QUERY;
+        $data = $database->query($productionPartIdQuery);
+        $userId = $user->userId();
+        $productionPartIdList = [];
+        $insertValues = [];
+        foreach ($data as $item) {
+            $id = $item->Id;
+            $productionPartIdList[] = $id;
+            $insertValues[] = "($id, $manufacturerPartNumberId, $userId)";
+        }
 
-    $data = $database->query($productionPartIdQuery);
-    $userId = $user->userId();
-    $productionPartIdList = [];
-    $insertValues = [];
-    foreach ($data as $item) {
-        $id = $item->Id;
-        $productionPartIdList[] = $id;
-        $insertValues[] = "($id, $manufacturerPartNumberId, $userId)";
+        $insertListString = implode(",", $insertValues);
+        $insertQuery = <<<QUERY
+            INSERT IGNORE INTO productionPart_manufacturerPart_mapping (ProductionPartId, ManufacturerPartNumberId, CreationUserId)
+            VALUES $insertListString
+        QUERY;
+        $database->execute($insertQuery);
+
+        $productionPartIdListString = implode(",", $productionPartIdList);
+        $deleteQuery = <<<QUERY
+            DELETE FROM productionPart_manufacturerPart_mapping
+            WHERE ManufacturerPartNumberId = $manufacturerPartNumberId AND ProductionPartId NOT IN ($productionPartIdListString);
+        QUERY;
+        $database->execute($deleteQuery);
+    }else{
+        $deleteQuery = <<<QUERY
+            DELETE FROM productionPart_manufacturerPart_mapping
+            WHERE ManufacturerPartNumberId = $manufacturerPartNumberId;
+        QUERY;
+        $database->execute($deleteQuery);
     }
 
-    $insertListString = implode(",", $insertValues);
-    $insertQuery = <<<QUERY
-        INSERT IGNORE INTO productionPart_manufacturerPart_mapping (ProductionPartId, ManufacturerPartNumberId, CreationUserId)
-        VALUES $insertListString
-    QUERY;
-    $database->execute($insertQuery);
-
-    $productionPartIdListString = implode(",", $productionPartIdList);
-    $deleteQuery = <<<QUERY
-        DELETE FROM productionPart_manufacturerPart_mapping
-        WHERE ManufacturerPartNumberId = $manufacturerPartNumberId AND ProductionPartId NOT IN ($productionPartIdListString);
-    QUERY;
-    $database->execute($deleteQuery);
 
     $api->returnEmpty();
 }

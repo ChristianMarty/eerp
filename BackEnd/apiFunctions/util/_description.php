@@ -200,8 +200,8 @@ function description_generateSummary(string $itemCode): ItemDescription | \Error
 		$location = new Location();
 
         $output = new ItemDescription();
-        $output->itemNumber = $itemData->AssemblyUnitNumber;
-        $output->category = \Numbering\Category::AssemblyUnit;
+        $output->itemNumber = $itemData->LocationNumber;
+        $output->category = \Numbering\Category::Location;
         $output->description = $location->name($itemData->Id);
         if($itemData->Movable == "1") $output->movable = true;
         else $output->movable = false;
