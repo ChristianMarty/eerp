@@ -48,6 +48,14 @@ if ($api->isGet(\Permission::Document_Attach_Edit))
         $query = "SELECT DocumentIds FROM manufacturerPart_item WHERE Id = '$manufacturerPartItemId' LIMIT 1";
         $docIdList = $database->query($query)[0];
     }
+    else if($attachToTable === "InventoryDocument")
+    {
+        $inventoryNumber =  \Numbering\parser(\Numbering\Category::Inventory, $attachToBarcode);
+        if($inventoryNumber == null) $api->returnParameterError("AttachBarcode");
+
+        $query = "SELECT DocumentIds FROM inventory WHERE InventoryNumber = '$inventoryNumber' LIMIT 1";
+        $docIdList = $database->query($query)[0];
+    }
 
     $api->returnData(\Document\getDocumentsFromIds($docIdList->DocumentIds));
 }
@@ -100,6 +108,15 @@ else if($api->isPost( \Permission::Document_Attach_Edit))
         $updateData = [];
         $updateData['DocumentIds'] = $docIdList;
         $database->update('manufacturerPart_item', $updateData, "Id = '$manufacturerPartItemId'");
+    }
+    else if($attachToTable === "InventoryDocument")
+    {
+        $inventoryNumber =  \Numbering\parser(\Numbering\Category::Inventory, $attachToBarcode);
+        if($inventoryNumber == null) $api->returnParameterError("AttachBarcode");
+
+        $updateData = [];
+        $updateData['DocumentIds'] = $docIdList;
+        $database->update('inventory', $updateData, "InventoryNumber = '$inventoryNumber'");
     }
 
     $api->returnEmpty();
