@@ -15,7 +15,7 @@ import inventoryRouter from './modules/inventory'
 import documentRouter from './modules/document'
 import locationsRouter from './modules/location'
 import stockRouter from './modules/stock'
-import partMetadataRouter from './modules/partMetadata'
+import metadataRouter from './modules/metadata'
 import rendererRouter from './modules/renderer'
 import processRouter from './modules/process'
 import reportRouter from './modules/report'
@@ -140,13 +140,13 @@ export const asyncRoutes = [
   prodPartsRouter,
   manufacturerPartRouter,
   specificationPartRouter,
-  partMetadataRouter,
   stockRouter,
   assemblyRouter,
   inventoryRouter,
   metrologyRouter,
   locationsRouter,
   documentRouter,
+  metadataRouter,
   rendererRouter,
   processRouter,
   reportRouter,

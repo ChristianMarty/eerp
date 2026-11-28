@@ -15,7 +15,7 @@ if($api->isGet())
 {
     $parameter = $api->getGetData();
 
-	$classId = 0;
+    $classId = 0;
 	if(isset($parameter->ClassId)) $classId = intval($parameter->ClassId);
 
     $showHidden = false;
@@ -23,6 +23,11 @@ if($api->isGet())
 
     $includeParent = false;
     if(isset($parameter->IncludeParent)) $includeParent = boolval($parameter->IncludeParent);
+
+    if($classId === 0){
+        global $partClassRoot;
+        $classId = $partClassRoot;
+    }
 
     $query = <<<STR
         SELECT 

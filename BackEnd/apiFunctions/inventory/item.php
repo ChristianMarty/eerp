@@ -15,6 +15,7 @@ global $user;
 require_once __DIR__ . "/../location/_location.php";
 require_once __DIR__ . "/../document/_document.php";
 require_once __DIR__ . "/../../core/attribute.php";
+require_once __DIR__ . "/../util/_category.php";
 
 if($api->isGet(\Permission::Inventory_View))
 {
@@ -49,6 +50,7 @@ if($api->isGet(\Permission::Inventory_View))
             vendor_displayName(vendor.Id) AS SupplierName, 
             HomeLocationId, 
             manufacturerPart_class.Name as CategoryName,
+            manufacturerPart_class.Id as CategoryId,
             inventory.LocationId 
         FROM inventory
         LEFT JOIN vendor On vendor.Id = inventory.VendorId 
@@ -71,6 +73,9 @@ if($api->isGet(\Permission::Inventory_View))
 	$output->InventoryNumber = intval($output->InventoryNumber);
 	$output->ItemCode = \Numbering\format(\Numbering\Category::Inventory, $output->InventoryNumber);
     if($output->SerialNumber === null) $output->SerialNumber = "";
+
+    global $inventoryClassRoot;
+    $output->CategoryPath = \Category\getPath($output->CategoryId, $inventoryClassRoot);
 
     // Add Location
     $location = new Location();

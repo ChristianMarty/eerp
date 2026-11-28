@@ -6,27 +6,7 @@
       {{ inventoryData.Type }}
     </h1>
     <el-card>
-      <el-container>
-        <el-aside>
-          <el-image style="width: 250px;" :src="inventoryData.PicturePath" :fit="fit" />
-        </el-aside>
-        <el-main>
-          <p>
-            <b>Status:</b>
-            {{ inventoryData.Status }}
-          </p>
-          <p>
-            <b>Category:</b>
-            {{ inventoryData.CategoryName }}
-          </p>
-        </el-main>
-        <el-main>
-          <p>
-            <b>Serial Number:</b>
-            {{ inventoryData.SerialNumber }}
-          </p>
-        </el-main>
-      </el-container>
+      <el-image style="width: 330px;" :src="inventoryData.PicturePath" />
       <template v-if="inventoryData.Description">
         <h3>Description</h3>
         <pre>
@@ -39,12 +19,15 @@
           <div class="Note-content" v-html="inventoryData.Note" />
         </pre>
       </template>
+      <p><b>Category:</b> {{ inventoryData.CategoryPath }}</p>
+      <p><b>Status:</b> {{ inventoryData.Status }}</p>
       <h3>Attributes</h3>
       <el-table :data="inventoryData.Attribute" style="width: 100%" border :cell-style="{ padding: '0', height: '20px' }">
         <el-table-column prop="Name" label="Name" sortable />
         <el-table-column prop="Value" label="Value" sortable />
         <el-table-column prop="Description" label="Description" />
       </el-table>
+      <p><b>Serial Number:</b> {{ inventoryData.SerialNumber }}</p>
     </el-card>
 
     <el-card>

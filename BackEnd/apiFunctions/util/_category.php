@@ -1,7 +1,7 @@
 <?php
 //*************************************************************************************************
-// FileName : _class.php
-// FilePath : apiFunctions/part/
+// FileName : _category.php
+// FilePath : apiFunctions/util/
 // Author   : Christian Marty
 // Date		: 05.09.2026
 // License  : MIT
@@ -9,9 +9,9 @@
 //*************************************************************************************************
 declare(strict_types=1);
 
-namespace PartClass;
+namespace Category;
 
-function getPath(int|null $classId) : string | \Error\Data
+function getPath(int|null $classId, int|null $root = null) : string | \Error\Data
 {
     if($classId === null) return "";
 
@@ -38,7 +38,7 @@ function getPath(int|null $classId) : string | \Error\Data
     $output = [];
     $nextId = $classId;
     $i = 0;
-    while($nextId != null){
+    while($nextId != null && $nextId != $root){
         $output[] = $map[$nextId]->Name;
         $nextId = $map[$nextId]->ParentId;
         $i++;

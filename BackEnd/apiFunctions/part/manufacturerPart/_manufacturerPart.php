@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace ManufacturerPart;
 
 require_once  "_function.php";
-require_once __DIR__ . "/../_class.php";
+require_once __DIR__ . "/../../util/_category.php";
 require_once __DIR__ . "/../_part.php";
 require_once __DIR__ . "/../../document/_document.php";
 require_once __DIR__ . "/../../purchasing/_purchasing.php";
@@ -55,7 +55,8 @@ function get(int $itemId): ManufacturerPartData | \Error\Data | \stdClass
     }
     $output = $output[0];
 
-    $output->PartClassPath = \PartClass\getPath($output->PartClassId);
+    global $partClassRoot;
+    $output->PartClassPath = \Category\getPath($output->PartClassId, $partClassRoot);
     unset($output->PartClassId);
 
     $parameter = array();

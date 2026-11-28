@@ -1,30 +1,30 @@
 import Layout from '@/layout'
 
 const partsMetaRouter = {
-  path: '/partMetadata',
+  path: '/metadata',
   component: Layout,
   meta: {
-    title: 'Part Metadata',
+    title: 'Metadata',
     icon: 'component'
   },
   children: [
     {
       path: 'packageBrowser',
-      component: () => import('@/views/partMetadata/packageBrowser'),
+      component: () => import('@/views/metadata/packageBrowser'),
       name: 'packageBrowser',
       meta: { title: 'Packages', icon: 'list' }
     },
     {
       path: 'attributeBrowser',
-      component: () => import('@/views/partMetadata/attributeBrowser'),
+      component: () => import('@/views/metadata/attributeBrowser'),
       name: 'attributeBrowser',
       meta: { title: 'Attributes', icon: 'list' }
     },
     {
-      path: 'classBrowser',
-      component: () => import('@/views/partMetadata/classBrowser'),
-      name: 'classBrowser',
-      meta: { title: 'Part Classes', icon: 'list' }
+      path: 'categoryBrowser',
+      component: () => import('@/views/metadata/category.vue'),
+      name: 'categoryBrowser',
+      meta: { title: 'Categories', icon: 'list' }
     }
   ]
 }

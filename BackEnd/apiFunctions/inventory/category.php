@@ -24,7 +24,8 @@ if($api->isGet())
 
     $locations = $database->query($query);
 
-    $classId = 0;
+    global $inventoryClassRoot;
+    $classId = $inventoryClassRoot;
     $locationsTree = array();
     $locationsTree = buildTree($locations, $classId);
     $api->returnData($locationsTree);

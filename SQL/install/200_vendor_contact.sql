@@ -9,6 +9,7 @@ CREATE TABLE `vendor_contact` (
 	`Language` ENUM('German','English') NULL DEFAULT NULL,
 	`Phone` TINYTEXT NULL DEFAULT NULL,
 	`E-Mail` TINYTEXT NULL DEFAULT NULL,
+	`BusinessCardDocumentId` INT(10) UNSIGNED NULL DEFAULT NULL,
 	`CreationUserId` INT(10) UNSIGNED NOT NULL,
 	`CreationDate` TIMESTAMP NOT NULL DEFAULT current_timestamp(),	
 	PRIMARY KEY (`Id`),

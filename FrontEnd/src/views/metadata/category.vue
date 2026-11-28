@@ -21,8 +21,9 @@
 </template>
 
 <script>
-import Part from '@/api/part'
-const part = new Part()
+
+import Category from '@/api/category'
+const category = new Category()
 
 export default {
   name: 'ClassBrowser',
@@ -38,7 +39,7 @@ export default {
   },
   methods: {
     getClasses() {
-      part.class.list(0, false, true).then(response => {
+      category.list(0, false, true).then(response => {
         this.classes = response
         this.loading = false
       })

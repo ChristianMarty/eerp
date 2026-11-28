@@ -44,4 +44,8 @@ $accountingCurrencyId = 1;
 $defaultLocationBarcode = 'Loc-00000';
 $vendorId = 161;
 $addressId = 1;
+
+$partClassRoot = 69;
+$inventoryClassRoot = 70;
+
 ?>

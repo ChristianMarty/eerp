@@ -4,7 +4,7 @@ CREATE TABLE `document` (
 	`Path` MEDIUMTEXT NOT NULL,
 	`Name` TEXT NOT NULL,
 	`Note` TEXT NULL DEFAULT NULL,
-	`Type` ENUM('Manual','Datasheet','Invoice','Receipt','Calibration','Unknown','Certificate','Software','Confirmation','DeliveryNote','Quote') NOT NULL DEFAULT 'Unknown',
+	`Type` ENUM('Manual','Datasheet','Invoice','Receipt','Calibration','Unknown','Certificate','Software','Confirmation','DeliveryNote','Quote','Business Card') NOT NULL DEFAULT 'Unknown',
 	`LinkType` ENUM('Internal','External') NOT NULL DEFAULT 'Internal',
 	`Hash` CHAR(32) NULL DEFAULT NULL,
 	`CreationUserId` INT(10) UNSIGNED NOT NULL,
