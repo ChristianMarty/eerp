@@ -18,7 +18,7 @@ if($api->isGet())
             Id,
             ParentId,
             Name
-        FROM inventory_category
+        FROM manufacturerPart_class
         ORDER BY Name ASC
     QUERY;
 

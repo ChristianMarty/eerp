@@ -24,14 +24,14 @@ if($api->isGet(Permission::Inventory_List))
             InventoryNumber, 
             Title, 
             Manufacturer AS ManufacturerName, 
-            inventory_category.Name as CategoryName,
+            manufacturerPart_class.Name as CategoryName,
             Type, 
             SerialNumber, 
             Status,
             location_getName(LocationId) AS LocationName
         FROM inventory
         LEFT JOIN vendor On vendor.Id = inventory.VendorId
-        LEFT JOIN inventory_category ON inventory_category.Id = inventory.InventoryCategoryId
+        LEFT JOIN manufacturerPart_class ON manufacturerPart_class.Id = inventory.InventoryCategoryId
     STR;
 
 	$queryParam = array();

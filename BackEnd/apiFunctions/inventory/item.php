@@ -48,11 +48,11 @@ if($api->isGet(\Permission::Inventory_View))
             Status,  
             vendor_displayName(vendor.Id) AS SupplierName, 
             HomeLocationId, 
-            inventory_category.Name as CategoryName,
+            manufacturerPart_class.Name as CategoryName,
             inventory.LocationId 
         FROM inventory
         LEFT JOIN vendor On vendor.Id = inventory.VendorId 
-        LEFT JOIN inventory_category ON inventory_category.Id = inventory.InventoryCategoryId
+        LEFT JOIN manufacturerPart_class ON manufacturerPart_class.Id = inventory.InventoryCategoryId
     STR;
 
 	if(isset($InvNo)) $baseQuery .=" WHERE `InventoryNumber` = $InvNo";
