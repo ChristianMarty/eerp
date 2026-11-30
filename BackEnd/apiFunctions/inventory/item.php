@@ -69,7 +69,9 @@ if($api->isGet(\Permission::Inventory_View))
 	$id = $output->Id;
     unset($output->Id);
 
-	$output->PicturePath = $pictureRootPath.$output->PicturePath;
+    if ($output->PicturePath) {
+        $output->PicturePath = $pictureRootPath . $output->PicturePath;
+    }
 	$output->InventoryNumber = intval($output->InventoryNumber);
 	$output->ItemCode = \Numbering\format(\Numbering\Category::Inventory, $output->InventoryNumber);
     if($output->SerialNumber === null) $output->SerialNumber = "";

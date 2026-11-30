@@ -6,7 +6,7 @@
       {{ inventoryData.Type }}
     </h1>
     <el-card>
-      <el-image style="width: 330px;" :src="inventoryData.PicturePath" />
+      <el-image v-if="inventoryData.PicturePath" style="width: 330px;" :src="inventoryData.PicturePath" />
       <template v-if="inventoryData.Description">
         <h3>Description</h3>
         <pre>

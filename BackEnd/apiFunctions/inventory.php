@@ -64,9 +64,10 @@ if($api->isGet(Permission::Inventory_List))
 	global $dataRootPath;
 	global $picturePath;
 	$pictureRootPath = $dataRootPath.$picturePath."/";
-    foreach($result as &$item)
-	{
-		$item->PicturePath = $pictureRootPath.$item->PicturePath;
+    foreach($result as &$item) {
+        if ($item->PicturePath) {
+            $item->PicturePath = $pictureRootPath . $item->PicturePath;
+        }
         $item->InventoryNumber = intval($item->InventoryNumber);
         $item->ItemCode = \Numbering\format(\Numbering\Category::Inventory, $item->InventoryNumber);
 	}

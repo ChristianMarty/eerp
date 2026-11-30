@@ -66,7 +66,7 @@
 
         <el-table-column prop="PicturePath" label="Picture">
           <template slot-scope="{ row }">
-            <el-image style="width: 100px;" :src="row.PicturePath" :fit="fit" />
+            <el-image v-if="row.PicturePath" style="width: 100px;" :src="row.PicturePath" :fit="fit" />
           </template>
         </el-table-column>
         <el-table-column prop="Title" label="Title" sortable />
