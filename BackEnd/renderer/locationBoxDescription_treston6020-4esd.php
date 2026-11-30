@@ -69,14 +69,14 @@ global $assetsRootPath;
             table-layout: fixed;
             float: left;
 
-            width:80%;
+            width:75%;
             height:100%;
         }
         div.right {
             table-layout: fixed;
             float: left;
 
-            width:19%;
+            width:24%;
             height:100%;
             border-left: 5px solid;
         }
@@ -90,7 +90,7 @@ global $assetsRootPath;
             align-items: center;
         }
         p.title{
-            font-size: 16mm;
+            font-size: 12mm;
             font-weight: bold;
             width: 100%;
             margin: 0;
@@ -107,7 +107,7 @@ global $assetsRootPath;
             align-items: center;
         }
         p.description{
-            font-size: 10mm;
+            font-size: 6mm;
             width: 100%;
             margin: 0;
 

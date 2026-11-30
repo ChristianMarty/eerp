@@ -1,5 +1,11 @@
 RewriteEngine On
 
+# Allow access to frontend
+RewriteRule ^static/ - [L]
+RewriteRule ^favicon\.ico$ - [L]
+RewriteRule ^index\.html$ - [L]
+RewriteRule ^$ index.html [L]
+
 # Allow access to api entrypoints
 RewriteRule ^api\.php(.*) - [L]
 RewriteRule ^data\.php(.*) - [L]

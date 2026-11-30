@@ -46,7 +46,7 @@ if($api->isGet(Permission::Inventory_List))
     if(isset($parameter->CategoryId)) {
         $categoryId = intval($parameter->CategoryId);
         if ($categoryId === 0) $api->returnData(\Error\parameter('CategoryId'));
-        $categories = getChildren("inventory_category", $categoryId);
+        $categories = getChildren("manufacturerPart_class", $categoryId);
         $queryParam[] = "InventoryCategoryId IN ($categories)";
     }
 

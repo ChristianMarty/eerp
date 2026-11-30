@@ -183,7 +183,9 @@ export default {
           this.reading = response.value
 
           if (this.calibratedWeightPerPiece === 0) {
-            this.quantity = this.reading / this.partData.Part.Weight.SinglePartWeight
+            if (this.partData.Part.Weight.SinglePartWeight != null) {
+              this.quantity = this.reading / this.partData.Part.Weight.SinglePartWeight
+            }
           } else {
             this.quantity = this.reading / this.calibratedWeightPerPiece
           }
