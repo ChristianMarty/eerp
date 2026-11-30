@@ -4,7 +4,7 @@
       :data="documents"
       style="width: 100%"
     >
-      <el-table-column prop="ItemCode" label="Code" width="100">
+      <el-table-column prop="ItemCode" label="Code" width="110">
         <template slot-scope="{ row }">
           <router-link :to="'/document/item/' + row.ItemCode" class="link-type">
             <span> {{ row.ItemCode }}</span>
@@ -13,7 +13,7 @@
       </el-table-column>
       <el-table-column prop="Category" label="Category" width="100" />
       <el-table-column prop="Name" label="Name" />
-      <el-table-column prop="Description" label="Description" />
+      <el-table-column prop="RevisionDescription" label="Description" />
       <el-table-column prop="Document" label="Document" width="200">
         <template slot-scope="{ row }">
           <el-button

@@ -30,9 +30,10 @@ namespace Document {
         }
         $output->DocumentNumber = intval($item->DocumentNumber);
         $output->DocumentRevision = intval($item->RevisionNumber);
-        $output->ItemCode = \Numbering\format(\Numbering\Category::Document, $item->DocumentNumber);
+        $output->ItemCode = \Numbering\format(\Numbering\Category::Document, $item->DocumentNumber, $item->RevisionNumber);
         $output->Name = $item->Name;
         $output->Description = $item->Description ?? '';
+        $output->RevisionDescription = $item->RevisionDescription ?? '';
         $output->Category = $item->Category;
         $output->CreationDate = $item->CreationDate;
 
